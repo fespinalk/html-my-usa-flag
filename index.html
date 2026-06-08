@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="This is an educational exercise that shows the USA Flag. Clicking on a star will display the corresponding state map with a descriptive text from Wikipedia.">
+    <meta name="author" content="Fernando Espinal Kohler">
+    <title>USA Flag</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Area de pruebas antes de copiar a styles.css */
+        body {
+            margin: 10;
+            background-color: aqua;
+        }
+        /* rectangulo es todo el cuadro de la bandera: 300px alto x 570px ancho*/
+        /* Todos los calculos de stripes y posición de las estrellas se refieren al rectangulo*/
+        .rectangulo {
+            position: relative;
+            width: 570px;
+        }
+        .stripe {
+            width: 100%;
+            height: 23.88px;  /* altura de cada stripe, tanto rojas como blancas */
+        }
+        .red {
+            background-color: #a11;
+        }
+        .white {
+            background-color: white;
+        }
+
+        .union { /* Este es el recuadro azul donde van las 50 estrellas */
+            position: absolute;
+            width: 228px;
+            height: 167.16px;
+            background-color: #017;
+            top: 8px;
+        }
+        .estrellas {
+            position: absolute;
+            width: 18.48px;
+        }
+        /* Primera fila de estrellas */
+        .estrella-1a {
+            top: 10px;
+            left: 10px;
+        }
+        .estrella-1c {
+            top: 10px;
+            left: 47.98px;
+        }
+        .estrella-1e {
+            top: 10px;
+            left: 85.96px;
+        }
+        .estrella-1g {
+            top: 10px;
+            left: 123.94px;
+        }
+        .estrella-1i {
+            top: 10px;
+            left: 161.92px;
+        }
+        .estrella-1k {
+            top: 10px;
+            left: 199.9px;
+        }
+
+        /* Segunda fila de estrellas */
+        .estrella-2b {
+            top: 26.14px;
+            left: 28.9px;
+        }
+        .estrella-2d {
+            top: 26.14px;
+            left: 66.97px;
+        }
+        .estrella-2f {
+            top: 26.14px;
+            left: 104.95px;
+        }
+        .estrella-2h {
+            top: 26.14px;
+            left: 142.93px;
+        }
+        .estrella-2j {
+            top: 26.14px;
+            left: 180.91px;
+        }
+
+        /* Tercera fila de estrellas */
+        .estrella-3a {
+            top: 42.28px;
+            left: 10px;
+        }
+        .estrella-3c {
+            top: 42.28px;
+            left: 47.98px;
+        }
+        .estrella-3e {
+            top: 42.28px;
+            left: 85.96px;
+        }
+        .estrella-3g {
+            top: 42.28px;
+            left: 123.94px;
+        }
+        .estrella-3i {
+            top: 42.28px;
+            left: 161.92px;
+        }
+        .estrella-3k {
+            top: 42.28px;
+            left: 199.9px;
+        }
+
+        /* Cuarta fila de estrellas */
+        .estrella-4b {
+            top: 58.42px;
+            left: 28.9px;
+        }
+        .estrella-4d {
+            top: 58.42px;
+            left: 66.97px;
+        }
+        .estrella-4f {
+            top: 58.42px;
+            left: 104.95px;
+        }
+        .estrella-4h {
+            top: 58.42px;
+            left: 142.93px;
+        }
+        .estrella-4j {
+            top: 58.42px;
+            left: 180.91px;
+        }
+
+        /* Quinta fila de estrellas */
+        .estrella-5a {
+            top: 74.56px;
+            left: 10px;
+        }
+        .estrella-5c {
+            top: 74.56px;
+            left: 47.98px;
+        }
+        .estrella-5e {
+            top: 74.56px;
+            left: 85.96px;
+        }
+        .estrella-5g {
+            top: 74.56px;
+            left: 123.94px;
+        }
+        .estrella-5i {
+            top: 74.56px;
+            left: 161.92px;
+        }
+        .estrella-5k {
+            top: 74.56px;
+            left: 199.9px;
+        }
+
+        /* Sexta fila de estrellas */
+        .estrella-6b {
+            top: 90.70px;
+            left: 28.9px;
+        }
+        .estrella-6d {
+            top: 90.70px;
+            left: 66.97px;
+        }
+        .estrella-6f {
+            top: 90.70px;
+            left: 104.95px;
+        }
+        .estrella-6h {
+            top: 90.70px;
+            left: 142.93px;
+        }
+        .estrella-6j {
+            top: 90.70px;
+            left: 180.91px;
+        }
+
+        /* Septima fila de estrellas */
+        .estrella-7a {
+            top: 106.84px;
+            left: 10px;
+        }
+        .estrella-7c {
+            top: 106.84px;
+            left: 47.98px;
+        }
+        .estrella-7e {
+            top: 106.84px;
+            left: 85.96px;
+        }
+        .estrella-7g {
+            top: 106.84px;
+            left: 123.94px;
+        }
+        .estrella-7i {
+            top: 106.84px;
+            left: 161.92px;
+        }
+        .estrella-7k {
+            top: 106.84px;
+            left: 199.9px;
+        }
+
+        /* Octava fila de estrellas */
+        .estrella-8b {
+            top: 122.98px;
+            left: 28.9px;
+        }
+        .estrella-8d {
+            top: 122.98px;
+            left: 66.97px;
+        }
+        .estrella-8f {
+            top: 122.98px;
+            left: 104.95px;
+        }
+        .estrella-8h {
+            top: 122.98px;
+            left: 142.93px;
+        }
+        .estrella-8j {
+            top: 122.98px;
+            left: 180.91px;
+        }
+
+        /* Novena fila de estrellas */
+        .estrella-9a {
+            top: 139.12px;
+            left: 10px;
+        }
+        .estrella-9c {
+            top: 139.12px;
+            left: 47.98px;
+        }
+        .estrella-9e {
+            top: 139.12px;
+            left: 85.96px;
+        }
+        .estrella-9g {
+            top: 139.12px;
+            left: 123.94px;
+        }
+        .estrella-9i {
+            top: 139.12px;
+            left: 161.92px;
+        }
+        .estrella-9k {
+            top: 139.12px;
+            left: 199.9px;
+        }
+
+
+    </style>
+</head>
+<body>
+    <div class="rectangulo">
+        <div class="stripe red"></div>
+        <div class="stripe white"></div>
+        <div class="stripe red"></div>
+        <div class="stripe white"></div>
+        <div class="stripe red"></div>
+        <div class="stripe white"></div>
+        <div class="stripe red"></div>
+        <div class="stripe white"></div>
+        <div class="stripe red"></div>
+        <div class="stripe white"></div>
+        <div class="stripe red"></div>
+        <div class="stripe white"></div>
+        <div class="stripe red"></div>
+    </div>
+
+    <div class="union">
+        <a href="usa_01_Delaware.html"><img class="estrellas estrella-1a" src="estrella.png" alt="" title="01 - Delaware"></a>
+        <a href="usa_02_Pennsylvania.html"><img class="estrellas estrella-1c" src="estrella.png" alt="" title="02 - Pennsylvania"></a> 
+        <a href="usa_03_New_Jersey.html"><img class="estrellas estrella-1e" src="estrella.png" alt="" title="03 - New Jersey"></a> 
+        <a href="usa_04_Georgia.html"><img class="estrellas estrella-1g" src="estrella.png" alt="" title="04 - Georgia"></a> 
+        <a href="usa_05_Connecticut.html"> <img class="estrellas estrella-1i" src="estrella.png" alt="" title="05 - Connecticut"></a>
+        <a href="usa_06_Massachusetts.html"> <img class="estrellas estrella-1k" src="estrella.png" alt="" title="06 - Massachusetts"></a>
+
+        <a href="usa_07_Maryland.html"> <img class="estrellas estrella-2b" src="estrella.png" alt="" title="07 - Maryland"></a>
+        <a href="usa_08_South_Carolina.html"> <img class="estrellas estrella-2d" src="estrella.png" alt="" title="08 - South Carolina"></a>
+        <a href="usa_09_New_Hampshire.html"> <img class="estrellas estrella-2f" src="estrella.png" alt="" title="09 - New Hampshire"></a>
+        <a href="usa_10_Virginia.html"> <img class="estrellas estrella-2h" src="estrella.png" alt="" title="10 - Virginia"></a>
+        <a href="usa_11_New_York.html"> <img class="estrellas estrella-2j" src="estrella.png" alt="" title="11 - Nueva York"></a>
+
+        <img class="estrellas estrella-3a" src="estrella.png" alt="" title="12 - Carolina del Norte">
+        <img class="estrellas estrella-3c" src="estrella.png" alt="" title="13 - Rhode Island">
+        <img class="estrellas estrella-3e" src="estrella.png" alt="" title="14 - Vermont">
+        <img class="estrellas estrella-3g" src="estrella.png" alt="" title="15 - Kentucky">
+        <img class="estrellas estrella-3i" src="estrella.png" alt="" title="16 - Tennessee">
+        <img class="estrellas estrella-3k" src="estrella.png" alt="" title="17 - Ohio">
+
+        <img class="estrellas estrella-4b" src="estrella.png" alt="" title="18 - Louisiana">
+        <img class="estrellas estrella-4d" src="estrella.png" alt="" title="19 - Indiana">
+        <img class="estrellas estrella-4f" src="estrella.png" alt="" title="20 - Mississippi">
+        <img class="estrellas estrella-4h" src="estrella.png" alt="" title="21 - Illinois">
+        <img class="estrellas estrella-4j" src="estrella.png" alt="" title="22 - Alabama">
+
+        <img class="estrellas estrella-5a" src="estrella.png" alt="" title="23 - Maine">
+        <img class="estrellas estrella-5c" src="estrella.png" alt="" title="24 - Missouri">
+        <img class="estrellas estrella-5e" src="estrella.png" alt="" title="25 - Arkansas">
+        <img class="estrellas estrella-5g" src="estrella.png" alt="" title="26 - Michigan">
+        <img class="estrellas estrella-5i" src="estrella.png" alt="" title="27 - Florida">
+        <img class="estrellas estrella-5k" src="estrella.png" alt="" title="28 - Texas">
+
+        <img class="estrellas estrella-6b" src="estrella.png" alt="" title="29 - Iowa">
+        <img class="estrellas estrella-6d" src="estrella.png" alt="" title="30 - Wisconsin">
+        <img class="estrellas estrella-6f" src="estrella.png" alt="" title="31 - California">
+        <img class="estrellas estrella-6h" src="estrella.png" alt="" title="32 - Minnesota">
+        <img class="estrellas estrella-6j" src="estrella.png" alt="" title="33 - Oregon">
+
+        <img class="estrellas estrella-7a" src="estrella.png" alt="" title="34 - Kansas">
+        <img class="estrellas estrella-7c" src="estrella.png" alt="" title="35 - West Virginia">
+        <img class="estrellas estrella-7e" src="estrella.png" alt="" title="36 - Nevada">
+        <img class="estrellas estrella-7g" src="estrella.png" alt="" title="37 - Nebraska">
+        <img class="estrellas estrella-7i" src="estrella.png" alt="" title="38 - Colorado">
+        <img class="estrellas estrella-7k" src="estrella.png" alt="" title="39 - North Dakota">
+
+        <img class="estrellas estrella-8b" src="estrella.png" alt="" title="40 - South Dakota">
+        <img class="estrellas estrella-8d" src="estrella.png" alt="" title="41 - Montana">
+        <img class="estrellas estrella-8f" src="estrella.png" alt="" title="42 - Washington">
+        <img class="estrellas estrella-8h" src="estrella.png" alt="" title="43 - Idaho">
+        <img class="estrellas estrella-8j" src="estrella.png" alt="" title="44 - Wyoming">
+
+        <img class="estrellas estrella-9a" src="estrella.png" alt="" title="45 - Utah">
+        <img class="estrellas estrella-9c" src="estrella.png" alt="" title="46 - Oklahoma">
+        <img class="estrellas estrella-9e" src="estrella.png" alt="" title="47 - Nuevo México">
+        <img class="estrellas estrella-9g" src="estrella.png" alt="" title="48 - Arizona">
+        <img class="estrellas estrella-9i" src="estrella.png" alt="" title="49 - Alaska">
+        <img class="estrellas estrella-9k" src="estrella.png" alt="" title="50 - Hawaii">
+    </div>
+    
+</body>
+</html>
